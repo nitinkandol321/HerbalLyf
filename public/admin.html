@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Herballyf Admin</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div data-insert="site-header"></div>
+
+    <main>
+      <section>
+        <h2>Add Product</h2>
+        <form id="productForm">
+          <input name="name" placeholder="Name" required />
+          <input name="price" placeholder="Price" type="number" step="0.01" />
+          <textarea name="description" placeholder="Description"></textarea>
+          <input name="image" type="file" accept="image/*" />
+          <button type="submit">Add Product</button>
+        </form>
+        <div id="productMsg" class="msg"></div>
+
+        <h3>Existing Products</h3>
+        <div id="existingProducts" class="admin-list"></div>
+      </section>
+
+      <section>
+        <h2>Add Blog</h2>
+        <form id="blogForm">
+          <input name="title" placeholder="Title" required />
+          <textarea name="content" placeholder="Content" required></textarea>
+          <input name="image" type="file" accept="image/*" />
+          <button type="submit">Add Blog</button>
+        </form>
+        <div id="blogMsg" class="msg"></div>
+
+        <h3>Existing Blogs</h3>
+        <div id="existingBlogs" class="admin-list"></div>
+      </section>
+    </main>
+
+    <div data-insert="site-footer"></div>
+
+    <script src="/admin.js"></script>
+    <script src="/layout.js"></script>
+  </body>
+</html>

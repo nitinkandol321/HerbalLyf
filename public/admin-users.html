@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Manage Admins — Herballyf</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div data-insert="site-header"></div>
+    <main style="max-width:900px;margin:40px auto;padding:20px;background:var(--card);border-radius:12px;box-shadow:var(--shadow)">
+      <h2>Admin Users</h2>
+      <form id="createAdminForm" style="display:flex;gap:8px;align-items:center">
+        <input name="username" placeholder="username" required>
+        <input name="password" placeholder="password" type="password" required>
+        <button type="submit">Create</button>
+      </form>
+      <div id="adminsList" style="margin-top:16px"></div>
+    </main>
+    <div data-insert="site-footer"></div>
+
+    <script src="/admin-users.js"></script>
+    <script src="/layout.js"></script>
+  </body>
+</html>

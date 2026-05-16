@@ -1,0 +1,113 @@
+:root{
+  --accent:#2e7d32;
+  --muted:#667085;
+  --bg:#fbfdfb;
+  --card:#ffffff;
+  --radius:12px;
+  --shadow: 0 6px 14px rgba(16,24,40,0.04);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:#0f172a;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial, sans-serif;-webkit-font-smoothing:antialiased}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));backdrop-filter:blur(4px);border-bottom:1px solid rgba(34,197,94,0.06)}
+header h1{margin:0;font-weight:700;letter-spacing:-0.5px}
+nav a{margin-left:16px;color:var(--accent);text-decoration:none;font-weight:600}
+
+/* Olive header/footer styling */
+.site-header-olive{background:linear-gradient(90deg,#3f772f,#2f5f28);color:white}
+.site-header-olive .site-header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 20px}
+.site-header-olive nav{margin-left:0;display:flex;gap:12px;align-items:center}
+.site-header-olive nav a{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:600;margin-left:0}
+.site-logo{display:inline-flex;align-items:center;gap:10px;color:white;text-decoration:none}
+.site-logo svg{background:rgba(255,255,255,0.08);border-radius:6px;padding:4px}
+.site-title{font-weight:700;font-size:1.05rem}
+
+.site-footer-olive{background:#365b26;color:white;margin-top:40px}
+.site-footer-olive .site-footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.footer-social{color:rgba(255,255,255,0.95);text-decoration:none}
+.footer-actions{display:flex;align-items:center;gap:12px}
+.footer-btn{background:rgba(255,255,255,0.08);color:white;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600}
+.footer-btn:hover{background:rgba(255,255,255,0.12)}
+
+/* Interactive states and subtle hover animations */
+.site-header-olive nav a,
+.site-header-olive .site-logo,
+.footer-btn,
+.btn,
+button,
+.admin-actions button,
+.footer-social {
+	transition: transform .14s ease, box-shadow .14s ease, background-color .14s ease, opacity .14s ease;
+	will-change: transform;
+}
+
+.site-header-olive nav a:hover,
+.site-header-olive nav a:focus,
+.site-header-olive .site-logo:hover,
+.site-header-olive .site-logo:focus {
+	transform: translateY(-2px);
+	text-decoration:none;
+}
+
+.btn:hover, button:hover, .admin-actions button:hover, .footer-btn:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 20px rgba(16,24,40,0.06);
+}
+
+/* Slight press effect on active */
+.btn:active, button:active, .footer-btn:active, .admin-actions button:active {
+	transform: translateY(-1px) scale(.998);
+	box-shadow: 0 8px 18px rgba(16,24,40,0.06);
+}
+
+/* Accessible focus outlines */
+.site-header-olive nav a:focus, .site-logo:focus, .footer-btn:focus, .btn:focus, button:focus {
+	outline: 3px solid rgba(46,125,50,0.18);
+	outline-offset: 3px;
+}
+
+/* ensure clickable elements show pointer */
+.site-header-olive nav a, .site-logo, .footer-btn, .btn, button { cursor: pointer }
+main{padding:28px 20px;max-width:1100px;margin:0 auto}
+
+/* Hero */
+.hero{display:flex;flex-direction:column;gap:18px;align-items:flex-start;padding:36px;border-radius:16px;background:linear-gradient(135deg,#ecfdf5,#f0fdf4);box-shadow:var(--shadow);margin-bottom:24px}
+.hero h2{margin:0;font-size:2rem}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+.cta-group{display:flex;gap:12px;margin-top:6px}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;font-weight:600;box-shadow:0 6px 10px rgba(46,125,50,0.08);transition:transform .14s ease,box-shadow .14s ease,opacity .14s ease}
+.btn.secondary{background:transparent;color:var(--accent);border:1px solid rgba(46,125,50,0.08)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(16,24,40,0.06);opacity:0.98}
+
+/* Grid and cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{border-radius:var(--radius);background:var(--card);padding:14px;box-shadow:var(--shadow);transition:transform .14s ease,box-shadow .14s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(16,24,40,0.06)}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+.card h3{margin:10px 0 6px 0;font-size:1.05rem}
+.price{color:var(--accent);font-weight:700}
+
+.list .blog{border-bottom:1px dashed #eee;padding:12px 0}
+.blog img{max-width:300px;display:block;margin:8px 0}
+
+form{display:flex;flex-direction:column;gap:8px;max-width:600px}
+input,textarea,button{padding:10px;border:1px solid #e6e9ef;border-radius:10px}
+button{background:var(--accent);color:white;border:none}
+.msg{margin-top:8px;color:var(--muted)}
+
+/* Admin styles */
+.admin-list{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.admin-row{display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid rgba(15,23,42,0.04);border-radius:10px;background:var(--card)}
+.admin-info{flex:1}
+.admin-actions{display:flex;gap:8px}
+.admin-actions button{padding:6px 8px;border-radius:8px;border:1px solid rgba(15,23,42,0.06);background:transparent}
+.admin-edit-form{border:1px dashed rgba(46,125,50,0.12);padding:10px;border-radius:10px}
+.admin-edit-form input,.admin-edit-form textarea{width:100%;margin-bottom:8px;padding:10px}
+.admin-edit-actions{display:flex;gap:8px}
+.muted{color:var(--muted);font-size:0.95rem}
+
+@media (max-width:700px){
+	.hero{padding:20px}
+	header{padding:12px 14px}
+	.hero h2{font-size:1.4rem}
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Herballyf — Blogs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div data-insert="site-header"></div>
+
+    <main>
+      <section class="container">
+        <h1>Blogs</h1>
+        <div id="blogs" class="blogs-list">Loading...</div>
+        <a class="back" href="/">← Back to Home</a>
+      </section>
+    </main>
+
+    <div data-insert="site-footer"></div>
+
+    <script>
+      (function(){
+        function escapeHtml(s){ return (s||'').toString().replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+        function render(b){
+          if (!b || !b.length) return '<p>No blogs found.</p>';
+          return b.map(function(item){
+            var img = item.image ? '<img src="'+escapeHtml(item.image)+'" alt="">' : '';
+            return '<article class="blog"><h2>'+escapeHtml(item.title)+'</h2>'+img+'<div>'+escapeHtml(item.content)+'</div><small>'+escapeHtml(item.created_at)+'</small></article>';
+          }).join('');
+        }
+        fetch('/api/blogs').then(function(r){ return r.json(); }).then(function(data){
+          var el = document.getElementById('blogs'); if (el) el.innerHTML = render(data);
+        }).catch(function(){ var el=document.getElementById('blogs'); if(el) el.innerHTML = '<p>Error loading blogs.</p>'; });
+      })();
+    </script>
+
+    <script src="/app.js"></script>
+    <script src="/layout.js"></script>
+  </body>
+</html>
